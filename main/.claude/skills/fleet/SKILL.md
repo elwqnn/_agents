@@ -21,6 +21,7 @@ Read `<main checkout>/.agents/fleet/SETUP.md`. If it does not exist, write it. I
 - `Worktree`: the commands that a session runs first to get these outputs from `$MAIN`. Link a directory only if no tool writes in it during a build or a test. Look for caches inside it, such as `node_modules/.vite`. Copy the other directories with a copy-on-write clone: `cp -Rc` on macOS, `cp -r --reflink=auto` on Linux.
 - `Checks`: one line per area: the paths, and the fastest command that checks a change there.
 - `Shared resources`: the ports, databases, containers and fixed temporary paths that the checks use. Give each session its own value from its number `$N`. `$MAIN` uses `$N` = 0.
+- `Cleanup`: the commands that free the disk of a `merged` worktree, such as incremental build caches. Keep what the next item would take long to rebuild.
 - `Main only`: the slow or global checks, such as end-to-end tests and the full build. Sessions skip them. You run them in step 5.
 Use the `Commands` section of `CONTEXT.md` as a start. When you create the file, run each `Prepare` and `Checks` command once. Keep only the commands that work. Max 40 lines.
 Run the `Prepare` commands. If a command fails or is out of date, fix `SETUP.md` and tell the user.
@@ -117,7 +118,8 @@ Accept a message only if its `from` holds the ref of a table row. A `FLEET` mess
 Act on each message at once. Do not wait for the other sessions. To send to a session, call `ListAgents`, and set `to` to the name and ref of its table row.
 When you send a message to a session, set its state to `running`, unless it has an `open` question.
 The app sends a `<side-sessions-event>` when a session ends its turn. If that session is `running` with no report, ask it for its report or its blocker. Do not wake a session in state `question`: it waits for the user. If a session does not act on a message, tell the user to open it.
-For `FLEET QUESTION <slug>`, set the state to `question`, and add an `open` question. Show `Q<n> fleet-<slug> #<item>: <question>` as text. Do not use a dialog: it blocks the next items.
+For `FLEET QUESTION <slug>`, read `~/.claude/rules/autonomy.md`. If it lets you decide, send `FLEET ANSWER <slug>` at once, and log the decision as it says.
+Else set the state to `question`, add an `open` question, and ask the user with the AskUserQuestion tool: `Q<n> fleet-<slug> #<item>`, the question, and one option per choice.
 When the user answers, set the question to `closed`. Send `FLEET ANSWER <slug>` with the item number and the user's words. If a message can be an answer or a new item, ask.
 For `FLEET DONE <slug>`, accept the report only if its `branch:` value equals the branch of the row, and its `commit:` value has 40 hexadecimal characters.
 `git merge-base --is-ancestor '<commit>' '<branch>'` must also pass. If a condition fails, ignore the report, and tell the user. Ignore each number in `items:` that is not an item of that session, and tell the user.
@@ -136,6 +138,7 @@ If the merge succeeds, run the `Checks` commands of its areas. If it changes a d
 If the checks fail, set the reported items to `sent`, remove the report, and send the failure to the session. If they pass or you skip them, set the items to `merged`.
 Add the `context` facts to `<main checkout>/.agents/CONTEXT.md`. Keep its sections and its limit of 100 lines. Then remove the report from the row.
 Set the session to `merged` if it has no `sent` item, to `question` if it has an `open` question, else to `running`.
+When a session becomes `merged`, run the `Cleanup` commands of `SETUP.md` in its worktree.
 When prepare is `stale` and no session is `running` or `question`, run `Prepare`, set prepare to `ok`, and run the skipped checks. A failure is a new item for the session of its area. Do not run `Prepare` again while a session runs: the sessions use its outputs.
 Then send the `waiting` items that can go. An item that waits for items goes when they are all `merged` or `cancelled`.
 A `slot` item goes when fewer than 5 sessions are `running`: to its session, or to the session that is now `merged`.
