@@ -30,7 +30,7 @@ The agents change no code. Each agent writes `<main checkout>/.agents/primitives
 5. The best existing primitive: a part that is already built once and used by 2 features or more. It is the model for the others.
 6. Conventions. Start from these kinds, and add the kinds of this app: errors, ids, validation, dates, languages, naming, pagination, access checks. For each kind, give each form in use, with `file:line` or its symbol, and the best existing form.
 
-Then write `<main checkout>/.agents/primitives/inventory.md`: the links to the parts, the duplications that cross 2 parts, and the conventions that have 2 forms or more across 2 parts.
+Then write `<main checkout>/.agents/primitives/INVENTORY.md`: the links to the parts, the duplications that cross 2 parts, and the conventions that have 2 forms or more across 2 parts.
 
 ## 3. Primitive map
 
@@ -50,7 +50,7 @@ Cross-cutting primitives and conventions come first, because the others use them
 Run the `scope` skill with these arguments:
 
 ```
-[--auto] Rework <the system> on its primitives. The inventory is <main checkout>/.agents/primitives/inventory.md.
+[--auto] Rework <the system> on its primitives. The inventory is <main checkout>/.agents/primitives/INVENTORY.md.
 In the spec, write:
 - Goal: the primitive table and the conventions table.
 - Primitives: one section for each primitive. Give its data, its one write path, its rules, and the tables, types and routes that go away.

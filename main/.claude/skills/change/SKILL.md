@@ -29,7 +29,7 @@ For an overlay reviewer, start one reviewer with its own lens. Do not count line
 
 For `reviewer`:
 - Choose the lenses: correctness, spec, simplicity and security.
-- Add security only if the change touches input, auth, secrets, queries, files or the network.
+- Add security only if the change touches what the security lens of `reviewer.md` names.
 - Count the changed set: the `git diff HEAD --shortstat` total, plus `git ls-files -o --exclude-standard -z | xargs -0 cat | wc -l` for the untracked files.
 - If the count is 600 or less, start one reviewer with all the lenses. Else, start one reviewer for each lens, in parallel.
 - Pass `model: opus` to the reviewer only if the change touches auth or secrets.

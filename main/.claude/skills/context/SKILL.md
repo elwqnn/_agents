@@ -2,7 +2,7 @@
 name: context
 description: Generate `.agents/CONTEXT.md` in the main checkout, the map of the codebase. Use when it does not exist.
 ---
-If `<main checkout>/.agents/CONTEXT.md` exists, do not overwrite it. Tell me and stop.
+If `<main checkout>/.agents/CONTEXT.md` exists, do not overwrite it. Tell the user and stop.
 
 Explore the codebase before you write. Read the manifests, the build and test config, the entry points and the existing docs.
 Write `<main checkout>/.agents/CONTEXT.md` with these sections:

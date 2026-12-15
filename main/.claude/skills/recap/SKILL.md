@@ -1,10 +1,11 @@
 ---
 name: recap
 description: Summarize the work of this session in a few short sentences. Use when the user asks for a short recap or summary of what was done.
+argument-hint: "[focus]"
 ---
-Focus: $ARGUMENTS
+Focus: $ARGUMENTS (empty: the whole session)
 
-Summarize what this session did, from the conversation. If the focus is not empty, summarize only that part.
+Summarize what this session did, from the conversation. Summarize only the part that the focus names.
 Write 3 to 5 sentences of plain prose. No headers, no lists, no tables.
 Start with the main result. Then give the other results, from the most important to the least.
 Tell outcomes, not steps. Do not name tools, agents, review rounds, file paths, commit hashes or test counts.

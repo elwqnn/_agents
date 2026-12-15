@@ -8,8 +8,8 @@ A Figma URL without `node-id` is not a valid brief. Ask for the URL of the frame
 
 | Change | Implementer | Reviewer | Brief |
 |---|---|---|---|
-| Figma to code | `developer` | `reviewer` | Figma URL with `node-id`, target files, states, breakpoints, acceptance criteria, out of scope |
-| Code to Figma, or a Figma edit | `designer` | `design-reviewer` | Figma URL with `node-id` or "new file", source (code paths or description), acceptance criteria, out of scope |
+| Figma to code | `developer` | `reviewer` | Figma URL with `node-id`, target files, states, breakpoints |
+| Code to Figma, or a Figma edit | `designer` | `design-reviewer` | Figma URL with `node-id` or "new file", source (code paths or description) |
 
 For a Code to Figma task or a Figma edit, run the `change` skill with `designer` as implementer and `design-reviewer` as reviewer.
 If a task changes Figma and code, split it in two tasks. Do the source of truth first. Give its report to the second implementer.

@@ -20,7 +20,7 @@ Agent files live in `<main checkout>/.agents/`. Read and write them by absolute 
 
 | Path | Kind | Owner | Readers |
 |---|---|---|---|
-| `CONTEXT.md` | map of the codebase, max 100 lines | the `context` skill; a session adds facts | each session and each agent |
+| `CONTEXT.md` | map of the codebase | the `context` skill; a session adds facts | each session and each agent |
 | `docs/<area>.md` | area guide or business rules | the run that changes the area | the runs that work in the area |
 | `specs/<YYYY-MM-DD>-<slug>.md` | spec | the run that scopes it | the briefs of the run, the reviewers, `recall` |
 | `decisions/<YYYY-MM-DD>-<slug>.md` | decision record | the run that decides | `recall`, the reviewers, the later runs |
@@ -39,6 +39,7 @@ A spec is never overwritten. A brief names its spec by path.
 - spec: the file that describes a change, with its goal, files, acceptance criteria, checks and decisions.
 - brief: the instructions that a session gives to an agent. It names its spec by path.
 - phase: one part of a spec that a worker implements, checks and commits as a unit.
+- task: the work that a brief gives to an agent: an item or a phase.
 - item: one independent fix or feature of a request.
 - report: the result that a worker returns at the end of its work.
 - finding: one problem that a review or a hunt finds.

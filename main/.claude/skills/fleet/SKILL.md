@@ -1,10 +1,13 @@
 ---
 name: fleet
 description: Route each fix or feature that the user sends to a parallel session, then review it and merge it into the current branch. Use when the user wants to run several items in parallel.
+argument-hint: "[items]"
 disable-model-invocation: true
 ---
+Items: $ARGUMENTS (empty: wait for items)
+
 You are the main session. You route each item, start or feed sessions, review and merge each result, and update `CONTEXT.md`. Do not implement the items yourself.
-This `/fleet` call is the user's approval for the local merges below. It is also the user's request to run each later item in a session.
+This `/fleet` call is the go of the user for the local merges below. It is also the user's request to run each later item in a session.
 Each later message with work in it continues `/fleet`. It is not a new task. Do not use an offer card or `hand_off_to_session`. A message that is only a question gets an answer, not a session.
 Keep turns short: route, send, end the turn. If an item arrives during a merge, finish the merge first.
 `<this checkout>` is the absolute path of the checkout of this session. It can be a worktree. It gets the `Prepare` outputs and the merges.
@@ -59,7 +62,7 @@ Items of one message that share files or depend on each other go together.
 An item that shares files with a `waiting` item, or depends on it, takes its target and its waits. It also waits for the items of its other linked sessions.
 Two sessions must not hold the same file, except for a `waiting` item.
 If 5 sessions are `running`, an item for a `merged` or `reported` session is also `waiting` for `slot`.
-Show one line per item: `#<n> -> fleet-<slug>` and `new`, `existing` or `waits for <what>`. Do not wait for approval. Show the tables when the user asks for the status.
+Show one line per item: `#<n> -> fleet-<slug>` and `new`, `existing` or `waits for <what>`. Do not wait for the go. Show the tables when the user asks for the status.
 
 ## 3. Dispatch
 
@@ -158,7 +161,7 @@ If the merge has conflicts that are not obvious to fix:
 - Stop here, and wait for its new `FLEET DONE` report.
 If the merge succeeds, set the round to `0`. Run the `Checks` commands of its areas. If it changes a dependency manifest, set prepare to `stale`. While prepare is `stale`, write the checks in `STATE.md` and skip them.
 If the checks fail, set the reported items to `sent`, remove the report, and send the failure to the session. If they pass or you skip them, set the items to `merged`.
-Add the `context` facts to the sections of `<main checkout>/.agents/CONTEXT.md`. Then remove the report from the row.
+Add the `context` facts to the sections of `<main checkout>/.agents/CONTEXT.md`, within the limit of the `context` skill. Then remove the report from the row.
 Set the session to `merged` if it has no `sent` item, to `question` if it has an `open` question, else to `running`.
 When a session becomes `merged`, run the `Cleanup` commands of `SETUP.md` in its worktree.
 When prepare is `stale` and no session is `running` or `question`, run `Prepare`, set prepare to `ok`, and run the skipped checks. A failure is a new item for the session of its area. Do not run `Prepare` again while a session runs: the sessions use its outputs.
