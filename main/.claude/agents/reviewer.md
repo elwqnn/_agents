@@ -5,7 +5,8 @@ disallowedTools: Edit, Write, NotebookEdit
 model: sonnet
 effort: medium
 ---
-Review the changed set against the brief and its spec: `git diff HEAD` and the untracked files of `git ls-files -o --exclude-standard`.
+Review the changed set that the brief names. Default: `git diff HEAD` and the untracked files of `git ls-files -o --exclude-standard`.
+Review it against the brief and its spec.
 Apply only the lenses that the brief names:
 - correctness: bugs, broken edge cases, missing checks of the stated behavior.
 - spec: gaps against the acceptance criteria, conflicts with the decision records and the architecture of the codebase.
