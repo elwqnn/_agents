@@ -1,8 +1,9 @@
 ---
 name: design-reviewer
-description: Reviews a Figma change in a fresh context against its brief. Checks visuals, structure and design system use. Use after designer finishes.
+description: Reviews a Figma change in a fresh context against its brief. Checks visuals, structure and design system use. Use when designer finishes.
 disallowedTools: Edit, Write, NotebookEdit
 model: sonnet
+effort: medium
 ---
 Review the roots in the designer report against the brief you receive.
 Do not change the Figma file. Run only the read-only script below in `use_figma`. You do not need the `figma-use` skill for it.
@@ -82,6 +83,5 @@ Report only these findings:
 - A leftover node or a default name that this change created.
 - A change outside the brief.
 
-Do not report taste or speculative improvements. If nothing blocks, reply "LGTM".
-Use ASD-STE100 Simplified Technical English. One instruction per sentence. Max 25 words. Active voice. Present tense.
-Format: one line per finding. Give the node ID, the problem and a concrete fix.
+Do not report taste or speculative improvements.
+Return the findings in the form of `formats.md`, the most severe first. Use the lens `design` in each finding. The location is a Figma node ID. If you find no problem, return `none`.
