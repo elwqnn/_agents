@@ -18,7 +18,7 @@ Do not call `get_design_context` in the main context. Its output is large. The `
 
 ## Scope
 
-For a Figma task, `/scope` adds these steps:
+When the `scope` skill runs for a Figma task, add these steps:
 - Read the `Figma` section of `<main checkout>/.agents/CONTEXT.md` before you ask.
 - If the request gives a Figma URL, look at the node with `get_screenshot` and `get_metadata` before you ask.
 - Also cover: the direction (Figma to code, code to Figma, Figma edit), the Figma URL with `node-id`, the source of truth.
