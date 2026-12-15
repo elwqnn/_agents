@@ -7,7 +7,7 @@ agent: Explore
 Topic: $ARGUMENTS
 
 `<main checkout>` is the output of `dirname "$(git rev-parse --path-format=absolute --git-common-dir)"`.
-Search `<main checkout>/.agents/decisions/` and `<main checkout>/.agents/scout/` for files that match the topic with `grep -ril`. Read them.
+Search `<main checkout>/.agents/decisions/`, `<main checkout>/.agents/specs/`, `<main checkout>/.agents/scout/` and the legacy `<main checkout>/.agents/SPEC.md` for files that match the topic with `grep -ril`. Read them.
 If `search_session_transcripts` is not available, use only the files.
 Else, search 2 or 3 keywords of the topic. Keep only the sessions of this repo.
 Skip the sessions whose name or branch contains `fleet-` or `scout-`: they hold implementation, not decisions.

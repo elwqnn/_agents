@@ -4,8 +4,7 @@ Use `/fleet`, `/cleet`, `/scout` and `/primitives` only when the user types them
 `/scope` fits a feature that the user can describe. `/scout` fits a feature that needs design work. `/primitives` fits the rework of an existing system. Tell the user in one line when one of them fits.
 If a request lists several independent fixes or features, tell the user in one line that `/fleet` exists.
 
-For a non-trivial change, delegate to `developer` with a precise brief: files, acceptance criteria, out of scope.
-If `<main checkout>/.agents/SPEC.md` exists, use it as the brief.
+For a non-trivial change, delegate to `developer` with a precise brief, in the form that `formats.md` gives.
 If the task has several phases, write one brief per phase. Start a new `developer` for each phase, and give it the report of the previous phase.
 Then start the lens review. The brief of each `reviewer` holds the spec, its lenses and the developer report.
 - The lenses are correctness, spec, simplicity and security. Add security only if the diff touches input, auth, secrets, queries, files or the network.
