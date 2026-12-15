@@ -1,13 +1,14 @@
 #!/bin/sh
 # Usage: install.sh [--link] <main|figma|godot> <dest>. main is the base. figma and godot add to it.
 # dest: a repo root, or a .claude directory (~/.claude). Install main first. Install the overlay in the same dest as main, or in the repo when main is in ~/.claude. Install the overlay again after each main install in that dest.
-# --link: make symlinks to this checkout. Do not use it in a repo that tracks .claude, or for two templates in the same dest. A repo gets a copy of the rules, because Claude Code does not load a project rule that links outside the repo.
+# --link: make symlinks to this checkout, and remove the dead links into this checkout. Do not use it in a repo that tracks .claude, or for two templates in the same dest. A repo gets a copy of the rules, because Claude Code does not load a project rule that links outside the repo.
 set -eu
 
 link=
 if [ "${1:-}" = --link ]; then link=1; shift; fi
 [ $# -eq 2 ] || { echo "usage: $0 [--link] <main|figma|godot> <dest>" >&2; exit 1; }
-src="$(cd "$(dirname "$0")" && pwd)/$1"
+root="$(cd "$(dirname "$0")" && pwd)"
+src="$root/$1"
 dest="${2%/}"
 [ -d "$src/.claude" ] || { echo "unknown template: $1" >&2; exit 1; }
 
@@ -35,6 +36,12 @@ exclude=
 if [ -n "$link" ]; then
   exclude="--exclude /agents --exclude /skills"
   [ "$claude" != "$dest" ] || exclude="$exclude --exclude /rules"
+  for path in "$claude"/* "$claude"/skills/* "$dest/AGENTS.md"; do
+    [ -L "$path" ] && [ ! -e "$path" ] || continue
+    case "$(readlink "$path")" in
+      "$root"/*) rm "$path"; echo "removed dead link: $path" ;;
+    esac
+  done
   for path in "$src"/.claude/agents "$src"/.claude/rules "$src"/.claude/skills/*; do
     [ -e "$path" ] || continue
     [ "$claude" = "$dest" ] || [ "$path" != "$src/.claude/rules" ] || continue
