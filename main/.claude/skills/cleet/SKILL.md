@@ -1,6 +1,6 @@
 ---
 name: cleet
-description: Archive the merged fleet sessions, which removes their worktrees, and delete their merged branches. Use when a fleet ends.
+description: Delete the merged fleet sessions, their worktrees and their merged branches. Use when a fleet ends.
 disable-model-invocation: true
 ---
 Clean up the fleet sessions of this repo. Keep `<main checkout>/.agents/fleet/`: the next fleet uses `SETUP.md` again.
@@ -17,8 +17,8 @@ If the session has a worktree, keep it if one of these is true:
 - `git -C '<worktree>' status --porcelain` prints a line: the session has changes that are not committed.
 - `git merge-base --is-ancestor "$(git -C '<worktree>' rev-parse HEAD)" HEAD` fails: the session has commits that this branch does not have.
 If the session has no worktree, keep it if `git merge-base --is-ancestor 'refs/heads/<branch>' HEAD` fails.
-Archive each other session with `archive_session`. The app removes its worktree.
-Tell the user that the Archived list of the app restores a session.
+Delete the other sessions with one `delete_session` call, max 25 sessions for each call. The app removes their worktrees and their merged branches.
+Do not set `force_worktree_cleanup`. A deleted session cannot be restored. The app asks the user to approve each call.
 
 ## 2. Worktrees and branches
 
@@ -28,4 +28,4 @@ For each branch in `git branch --list '*fleet-*'` that has no kept session, run 
 
 ## 3. Report
 
-Show a table: item, type (session, worktree, branch), status (archived, removed, deleted, kept), reason.
+Show a table: item, type (session, worktree, branch), status (deleted, removed, kept), reason.
