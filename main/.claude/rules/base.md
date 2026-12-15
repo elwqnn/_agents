@@ -26,7 +26,6 @@ Agent files live in `<main checkout>/.agents/`. Read and write them by absolute 
 | `decisions/<YYYY-MM-DD>-<slug>.md` | decision record | the run that decides | `recall`, the reviewers, the later runs |
 | `<skill>/` | the state and reports of one skill | that skill | that skill |
 
-Legacy paths that some skills still use: `SPEC.md`, `reports/`, `decisions/autonomous.md`, `hunt/rejected.md`.
 A spec is never overwritten. A brief names its spec by path.
 
 ## Git

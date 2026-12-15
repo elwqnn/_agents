@@ -12,7 +12,7 @@ Always ask:
 - A design choice, or a visible change beyond the bug.
 - Cancelling or narrowing an item the user asked for.
 - Anything that touches auth, secrets, a push, a PR, or files outside the repo.
-- A finding that a decision record rejects, or that the legacy `<main checkout>/.agents/hunt/rejected.md` holds.
+- A finding that a decision record rejects.
 
 Log each decision taken alone as a row of `<main checkout>/.agents/decisions/<YYYY-MM-DD>-<skill>.md`, with `by: autonomy`.
 An example is `2026-12-15-fleet.md`. If the record does not exist, create it in the form of `formats.md`.
