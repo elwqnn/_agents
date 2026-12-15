@@ -59,12 +59,4 @@ if [ -f "$src/.claude/settings.json" ]; then
   fi
 fi
 
-if [ -f "$src/AGENTS.md" ]; then
-  if [ -n "$link" ]; then
-    symlink "$src/AGENTS.md" "$dest/AGENTS.md"
-  else
-    rsync -a --no-perms "$src/AGENTS.md" "$dest/"
-  fi
-fi
-
 echo "$1 -> $dest"
